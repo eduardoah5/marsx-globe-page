@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="MarsX — Scarcity, engineered. 1,000,000 coins until 2051.">
+  <title>MarsX / marsx2051.com</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-frame" aria-hidden="true">
+    <span class="bracket tl"></span>
+    <span class="bracket tr"></span>
+    <span class="bracket bl"></span>
+    <span class="bracket br"></span>
+    <span class="ruler top"></span>
+    <span class="ruler right"></span>
+    <span class="ruler bottom"></span>
+    <span class="ruler left"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MarsX home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <polygon points="16,1.8 28.4,8.9 28.4,23.1 16,30.2 3.6,23.1 3.6,8.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.2 10.2 L21.8 21.8 M21.8 10.2 L10.2 21.8" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">MarsX</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-domain">marsx2051.com</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#">WHITEPAPER</a>
+      <a href="#">EXPLORER</a>
+      <a href="#">COMMUNITY</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>MarsX</h1>
+        <p class="tagline">Scarcity, engineered. <span class="accent-cyan">1,000,000</span> coins until <span class="accent-orange">2051</span>.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Download Node
+          </a>
+          <a class="btn btn-ghost" href="#">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M7 3.5h7.2L19 8.3V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M14.2 3.5V8.3H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M10 12.2h6M10 15.6h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Docs
+          </a>
+        </div>
+      </div>
+
+      <div class="globe-stage" aria-hidden="true">
+        <svg class="globe-hud" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+          <line x1="6" y1="52" x2="94" y2="52" class="axis"/>
+          <line x1="50" y1="8" x2="50" y2="96" class="axis"/>
+          <rect x="18" y="18" width="64" height="68" class="frame"/>
+          <g class="ticks">
+            <path d="M18 18h4M18 18v4M82 18h-4M82 18v4M18 86h4M18 86v-4M82 86h-4M82 86v-4"/>
+          </g>
+          <circle cx="50" cy="52" r="1.1" class="origin"/>
+        </svg>
+        <canvas id="globe" width="640" height="640"></canvas>
+      </div>
+    </section>
+
+    <section class="lower">
+      <!--
+        Network status figures (Height, Difficulty, Peers, Next Era) are
+        placeholder data taken from the design mockup. They are not live
+        network readings and should be replaced when a public node is available.
+      -->
+      <aside class="status-panel">
+        <div class="status-head">
+          <h2>NETWORK STATUS</h2>
+          <span class="online"><span class="dot" aria-hidden="true"></span> ONLINE</span>
+        </div>
+        <dl class="metrics">
+          <div>
+            <dt>HEIGHT</dt>
+            <dd>829,417</dd>
+          </div>
+          <div>
+            <dt>DIFFICULTY</dt>
+            <dd>20,486,179,381,051</dd>
+          </div>
+          <div>
+            <dt>PEERS</dt>
+            <dd>42</dd>
+          </div>
+          <div>
+            <dt>NEXT ERA</dt>
+            <dd>
+              ~ 6h 42m
+              <svg class="refresh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M13.2 8A5.2 5.2 0 1 1 8 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M8 1.2l1.7 1.6L8 4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </dd>
+          </div>
+        </dl>
+        <p class="cli"><span class="prompt">$</span> marsx-node --status<span class="cursor" aria-hidden="true"></span></p>
+        <p class="placeholder-note">placeholder data</p>
+      </aside>
+
+      <ul class="features">
+        <li class="feature">
+          <div class="icon icon-orange" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42">
+              <path d="M24 4.5 40 10.2v12.4c0 9.4-6.6 17.7-16 20.4C14.6 40.3 8 31.9 8 22.6V10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <text x="24" y="27.5" text-anchor="middle" fill="currentColor" font-size="15" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600">#</text>
+            </svg>
+          </div>
+          <div class="feature-copy">
+          <h3>SHA-256d</h3>
+          <p>Double SHA-256<br>Proof-of-Work</p>
+        </div>
+        </li>
+        <li class="feature">
+          <div class="icon icon-cyan" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42">
+              <circle cx="24" cy="24" r="16.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M21.2 14.5v19M26.8 14.5v19" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+              <path d="M24.2 16.4c-3.7 0-5.5 1.7-5.5 4.1 0 2.1 1.4 3.4 4.3 3.8l2.4.3c2.1.3 3 1 3 2.4 0 1.8-1.6 2.8-4.4 2.8-2.5 0-4.4-.9-5-2.7M24.2 16.4c3.2 0 5 1.5 5 3.7 0 1.9-1.2 3.1-3.6 3.6M20 16.4h8.6M20 31.6h8.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="feature-copy">
+          <h3 class="cyan">MERGE-MINED<br>WITH BITCOIN</h3>
+          <p>Secure. Decentralized.<br>Anchored.</p>
+        </div>
+        </li>
+        <li class="feature">
+          <div class="icon icon-orange" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42">
+              <path d="M10 18.2 24 12.2 38 18.2 24 24.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M10 24.2 24 30.2 38 24.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M10 30.2 24 36.2 38 30.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="feature-copy">
+          <h3>STAKE-WEIGHTED<br>GOVERNANCE</h3>
+          <p>Aligned incentives.<br>Long-term security.</p>
+        </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
