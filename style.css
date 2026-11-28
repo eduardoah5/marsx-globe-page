@@ -47,8 +47,13 @@ body {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px),
     radial-gradient(ellipse 80% 60% at 75% 38%, rgba(24, 70, 90, 0.22), transparent 60%),
     radial-gradient(ellipse 70% 50% at 20% 80%, rgba(18, 40, 60, 0.18), transparent 55%),
-    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 50%, rgba(2, 4, 10, 0.55) 100%);
-  background-size: 48px 48px, 48px 48px, auto, auto, auto;
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 50%, rgba(2, 4, 10, 0.55) 100%),
+    linear-gradient(rgba(3, 6, 12, 0.35), rgba(3, 6, 12, 0.35)),
+    url("mars-bg.jpg");
+  background-size: 48px 48px, 48px 48px, auto, auto, auto, auto, cover;
+  background-position: 0 0, 0 0, center, center, center, center, center;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll, scroll, scroll, scroll, scroll, fixed, fixed;
   overflow-x: hidden;
 }
 
