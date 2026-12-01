@@ -41,15 +41,24 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <h1>MarsX</h1>
-        <p class="tagline">Scarcity, engineered. <span class="accent-cyan">1,000,000</span> coins until <span class="accent-orange">2051</span>.</p>
+        <h1 class="ascii-title"><span class="sr-only">MarsX</span><pre aria-hidden="true">███    ███  █████  ██████  ███████ ██   ██
+████  ████ ██   ██ ██   ██ ██       ██ ██ 
+██ ████ ██ ███████ ██████  ███████   ███  
+██  ██  ██ ██   ██ ██   ██      ██  ██ ██ 
+██      ██ ██   ██ ██   ██ ███████ ██   ██</pre></h1>
+        <p class="tagline"><span class="term-green">Live now. Capped forever.</span> <span class="accent-orange type-num" aria-label="1,000,000"><span class="tc">1</span><span class="tc">,</span><span class="tc">0</span><span class="tc">0</span><span class="tc">0</span><span class="tc">,</span><span class="tc">0</span><span class="tc">0</span><span class="tc">0</span><span class="type-caret" aria-hidden="true"></span></span> MarsX, mined block by block through <span class="accent-orange">2051</span>.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <a class="btn btn-primary btn-ubuntu" href="#">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+              <circle cx="5.2" cy="12" r="2.3" fill="currentColor" stroke="#E95420" stroke-width="1.2"/>
+              <circle cx="15.4" cy="6.1" r="2.3" fill="currentColor" stroke="#E95420" stroke-width="1.2"/>
+              <circle cx="15.4" cy="17.9" r="2.3" fill="currentColor" stroke="#E95420" stroke-width="1.2"/>
             </svg>
             Download Node
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </a>
           <a class="btn btn-ghost" href="#">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
@@ -159,5 +168,10 @@
   </main>
 
   <script src="script.js"></script>
+<script>
+(function(){var el=document.querySelector('.type-num');if(!el)return;var cs=el.querySelectorAll('.tc');var car=el.querySelector('.type-caret');el.insertBefore(car,cs[0]);
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){cs.forEach(function(c){c.classList.add('on')});el.classList.add('done');return;}
+var i=0;setTimeout(function step(){if(i<cs.length){cs[i].classList.add('on');cs[i].after(car);i++;setTimeout(step,140);}else{setTimeout(function(){el.classList.add('done')},1200);}},500);})();
+</script>
 </body>
 </html>

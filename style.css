@@ -156,7 +156,7 @@ a {
   font-weight: 600;
   font-size: 1.05rem;
   letter-spacing: 0.01em;
-  color: #d7dee6;
+  color: #33D17A;
 }
 
 .brand-sep {
@@ -293,6 +293,40 @@ h1 {
 .btn-ghost:focus-visible {
   border-color: rgba(190, 210, 225, 0.7);
   background: rgba(16, 24, 36, 0.8);
+  outline: none;
+}
+
+.term-green { color: #33D17A; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+h1.ascii-title { margin: 0 0 0.6rem; line-height: 1; }
+h1.ascii-title pre {
+  margin: 0;
+  font-family: "DejaVu Sans Mono", "Ubuntu Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-weight: 400;
+  font-size: clamp(9px, 1.55vw, 22px);
+  transform: scaleX(0.82);
+  transform-origin: left center;
+  line-height: 1.05;
+  color: #33D17A;
+  text-shadow: 0 0 4px rgba(51,209,122,0.35);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgba(0,0,0,0.55) 2px 3px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgba(0,0,0,0.55) 2px 3px);
+}
+
+/* Ubuntu-style download button */
+.btn-ubuntu {
+  background: #E95420;
+  color: #fff;
+  border-radius: 4px;
+  gap: 10px;
+  padding: 0.78rem 1.25rem;
+  font-family: "Ubuntu", var(--font-sans);
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 6px 18px rgba(233, 84, 32, 0.28);
+}
+.btn-ubuntu:hover,
+.btn-ubuntu:focus-visible {
+  background: #C7461B;
   outline: none;
 }
 
@@ -680,3 +714,11 @@ h1 {
     transition: none;
   }
 }
+
+/* 1,000,000 typing effect (plays once on load) */
+.type-num { position: relative; white-space: nowrap; }
+.type-num .tc { visibility: hidden; }
+.type-num .tc.on { visibility: visible; }
+.type-caret { display: inline-block; width: 0.5ch; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--orange); animation: caretBlink 1s steps(1) infinite; }
+.type-num.done .type-caret { display: none; }
+@keyframes caretBlink { 50% { opacity: 0; } }
