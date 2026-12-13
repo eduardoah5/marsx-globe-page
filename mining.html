@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Run a MarsX node and solo-mine with a SHA-256 ASIC using the bundled Stratum bridge.">
+  <title>Running a Node &amp; Mining / MarsX</title>
+  <link rel="stylesheet" href="style.css?v=20261212">
+</head>
+<body class="doc-page">
+  <div class="page-frame" aria-hidden="true">
+    <span class="bracket tl"></span>
+    <span class="bracket tr"></span>
+    <span class="bracket bl"></span>
+    <span class="bracket br"></span>
+    <span class="ruler top"></span>
+    <span class="ruler right"></span>
+    <span class="ruler bottom"></span>
+    <span class="ruler left"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="MarsX home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <polygon points="16,1.8 28.4,8.9 28.4,23.1 16,30.2 3.6,23.1 3.6,8.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.2 10.2 L21.8 21.8 M21.8 10.2 L10.2 21.8" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">MarsX</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-domain">marsx2051.com</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="mining.html" class="active" aria-current="page">MINING</a>
+      <a href="#">EXPLORER</a>
+      <a href="#">COMMUNITY</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <a class="doc-back" href="index.html">&larr; Back to homepage</a>
+    <h1 class="doc-title">Running a Node &amp; Mining</h1>
+    <p class="doc-lead">Run your own MarsX node on Linux, then point a SHA-256 ASIC miner at it through the bundled Stratum bridge. This is solo mining: there is no pool, and every block you find pays the address you choose.</p>
+
+    <div class="cta doc-cta">
+      <a class="btn btn-primary btn-ubuntu" href="downloads/marsx-linux-x86_64.tar.gz" download="marsx-linux-x86_64.tar.gz">Download Node (Linux)</a>
+      <a class="btn btn-ghost" href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>
+      <a class="btn btn-ghost" href="marsx-whitepaper.pdf" target="_blank" rel="noopener">Whitepaper</a>
+    </div>
+    <p class="doc-note">Tarball SHA-256 (current release): <code class="inline-hash">a2867bafa02931b204e24cbb25965374fa0bac8448cf57472a01f0ebe1673496</code></p>
+
+    <nav class="doc-toc" aria-label="On this page">
+      <span class="doc-toc-label">ON THIS PAGE</span>
+      <a href="#download">Download &amp; Verify</a>
+      <a href="#start">Start &amp; Sync</a>
+      <a href="#rpc">1 RPC</a>
+      <a href="#wallet">2 Wallet</a>
+      <a href="#config">3 Config</a>
+      <a href="#bridge">4 Bridge</a>
+      <a href="#miner">5 Miner</a>
+      <a href="#firewall">Firewall</a>
+      <a href="#ports">Ports</a>
+    </nav>
+
+    <section class="doc-section" id="download">
+      <h2>Download, Extract &amp; Verify SHA-256</h2>
+      <p>The archive contains the daemon (<code>marsxd</code>), the RPC client (<code>marsx-cli</code>), <code>marsx-stratum.py</code>, and a <code>README.txt</code>. The binaries are built for Linux x86_64 and need glibc 2.35 or newer (Ubuntu 22.04, Debian 12, and later).</p>
+      <p>The checksum file is published next to the archive, not inside it. Download both into the same directory, then verify:</p>
+      <pre><code>wget https://marsx2051.com/downloads/marsx-linux-x86_64.tar.gz
+wget https://marsx2051.com/downloads/SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt</code></pre>
+      <p>Expected output is <code>marsx-linux-x86_64.tar.gz: OK</code>. Then extract:</p>
+      <pre><code>tar -xzf marsx-linux-x86_64.tar.gz
+cd marsx-linux-x86_64</code></pre>
+    </section>
+
+    <section class="doc-section" id="start">
+      <h2>Start &amp; Sync the Node</h2>
+      <pre><code>./marsxd -daemon</code></pre>
+      <p>The default data directory is <code>~/.marsx</code> (config file: <code>~/.marsx/marsx.conf</code>). The node creates it on first start. Run the client as the same user that started the daemon so it can use the authentication cookie in the data directory.</p>
+      <pre><code>./marsx-cli getblockchaininfo
+./marsx-cli getconnectioncount</code></pre>
+      <p>Before mining, wait until <code>initialblockdownload</code> is <code>false</code> and <code>getconnectioncount</code> is 1 or more. On mainnet the node only hands out work when it is fully synced and has at least one peer. To stop the node:</p>
+      <pre><code>./marsx-cli stop</code></pre>
+    </section>
+
+    <h2 class="doc-divider">Solo Mining with an ASIC (Stratum Bridge)</h2>
+    <p>The bridge sits between your miner and your own node. It asks the node for work (<code>getblocktemplate</code>), hands it to the miner over Stratum v1, and sends any solved block back (<code>submitblock</code>).</p>
+    <div class="doc-callout">
+      <strong>You will need</strong>
+      <ul>
+        <li>Python 3.8 or newer (standard library only, nothing to <code>pip install</code>). Check with <code>python3 --version</code>.</li>
+        <li>A running, fully synced <code>marsxd</code> (see above).</li>
+        <li>A MarsX payout address (Step 2).</li>
+        <li>A SHA-256 ASIC (for example an Antminer S9) on the same LAN as this machine.</li>
+      </ul>
+    </div>
+
+    <section class="doc-section" id="rpc">
+      <h2><span class="step">STEP 1</span> Enable Localhost RPC</h2>
+      <p>The bridge logs in to the node with a username and password (it does not read the cookie file). Stop the node, add these lines to <code>~/.marsx/marsx.conf</code>, and start it again. Choose your own long random password, for example from <code>openssl rand -hex 24</code>.</p>
+      <pre><code>server=1
+rpcuser=miner
+rpcpassword=PUT_YOUR_OWN_LONG_RANDOM_PASSWORD_HERE</code></pre>
+      <pre><code>./marsx-cli stop
+./marsxd -daemon
+chmod 600 ~/.marsx/marsx.conf</code></pre>
+      <p>RPC (port <code>37420</code>) stays bound to localhost, which is what you want when the bridge runs on the same machine as the node. Do not open RPC to your LAN or the internet.</p>
+    </section>
+
+    <section class="doc-section" id="wallet">
+      <h2><span class="step">STEP 2</span> Create &amp; Back Up a Payout Wallet</h2>
+      <pre><code>./marsx-cli createwallet miner
+./marsx-cli -rpcwallet=miner getnewaddress "" bech32</code></pre>
+      <p>The second command prints a <code>marsx1...</code> address. Back up the wallet before you mine to it, and keep the backup private:</p>
+      <pre><code>./marsx-cli -rpcwallet=miner backupwallet /safe/place/miner-wallet.dat</code></pre>
+    </section>
+
+    <section class="doc-section" id="config">
+      <h2><span class="step">STEP 3</span> Write <code>marsx-stratum.json</code></h2>
+      <p>The bridge reads one JSON file, passed with <code>--config</code>. It has no other command-line options and does not read environment variables. From the <code>marsx-linux-x86_64</code> directory:</p>
+      <pre><code>cat &gt; marsx-stratum.json &lt;&lt;'EOF'
+{
+  "rpc_host": "127.0.0.1",
+  "rpc_port": 37420,
+  "rpc_user": "miner",
+  "rpc_password": "PUT_THE_SAME_RPC_PASSWORD_HERE",
+  "payout_address": "marsx1PUT_YOUR_PAYOUT_ADDRESS_HERE",
+  "stratum_bind": "192.168.1.20",
+  "stratum_port": 3433,
+  "share_difficulty": 16384,
+  "log": "marsx-stratum.log"
+}
+EOF
+chmod 600 marsx-stratum.json</code></pre>
+      <dl class="keys">
+        <div><dt>rpc_host, rpc_port</dt><dd>Where <code>marsxd</code> RPC is. Default host is <code>127.0.0.1</code>; there is no default port, so set <code>rpc_port</code> to <code>37420</code> for mainnet.</dd></div>
+        <div><dt>rpc_user, rpc_password</dt><dd>Must match <code>rpcuser</code> and <code>rpcpassword</code> in <code>marsx.conf</code>.</dd></div>
+        <div><dt>payout_address</dt><dd>The <code>marsx1...</code> address that receives every block reward in solo mode. The bridge asks your node to validate it at startup and exits if it is invalid.</dd></div>
+        <div><dt>stratum_bind</dt><dd>The local IP the bridge listens on. If omitted it listens on <code>0.0.0.0</code> (every network interface), so set it to this machine's LAN address (for example <code>192.168.1.20</code>), or to <code>127.0.0.1</code> for a miner on the same machine.</dd></div>
+        <div><dt>stratum_port</dt><dd>Defaults to <code>3433</code>.</dd></div>
+        <div><dt>share_difficulty</dt><dd>Difficulty sent to the miner. <code>16384</code> suits one Antminer S9 (about 14 TH/s, roughly one share every 5 seconds). Rule of thumb: hashrate in hashes per second &times; seconds per share &divide; 2<sup>32</sup>. If shares arrive more often than every 2 seconds, double it; if they are further apart than about 15 seconds, halve it. Restart the bridge after changing it.</dd></div>
+        <div><dt>log</dt><dd>Optional log file. The bridge also prints to the terminal.</dd></div>
+        <div><dt>refresh_seconds</dt><dd>Optional. How often the bridge asks the node for fresh work. Default <code>30</code>.</dd></div>
+        <div><dt>miner_password</dt><dd>Optional. If empty or missing, the bridge accepts any password from the miner. If you set it, the miner's password field must match it exactly.</dd></div>
+        <div><dt>debug</dt><dd>Optional. <code>true</code> or <code>false</code>, default <code>false</code>.</dd></div>
+      </dl>
+      <p>Other keys exist for a multi-miner payout mode (<code>payout_mode</code> <code>"pplns"</code>, <code>operator_fee_percent</code>, <code>payout_window</code>, <code>max_coinbase_outputs</code>, <code>min_payout_satoshis</code>). Leave them out for plain solo mining.</p>
+    </section>
+
+    <section class="doc-section" id="bridge">
+      <h2><span class="step">STEP 4</span> Start <code>marsx-stratum.py</code></h2>
+      <p>With the node running and synced:</p>
+      <pre><code>nohup python3 marsx-stratum.py --config marsx-stratum.json &gt;&gt; marsx-stratum.out 2&gt;&amp;1 &amp;</code></pre>
+      <p>On success <code>marsx-stratum.out</code> (and <code>marsx-stratum.log</code>) show a line like:</p>
+      <pre><code>LISTEN stratum=192.168.1.20:3433 difficulty=16384.0 mode=solo fee=0 auth=open rpc=37420 debug=no</code></pre>
+      <p>To run it in the foreground instead, leave off <code>nohup</code>, the redirect, and the final <code>&amp;</code>, and press Ctrl+C to stop. In the background, stop it with:</p>
+      <pre><code>pkill -f marsx-stratum.py</code></pre>
+      <p>If it exits at startup with an RPC error, the usual causes are a wrong <code>rpc_port</code>, user or password, a node that is still syncing, or a node with no peers yet.</p>
+    </section>
+
+    <section class="doc-section" id="miner">
+      <h2><span class="step">STEP 5</span> Point Your SHA-256 ASIC Miner</h2>
+      <p>On the ASIC's web page (on an Antminer: Miner Configuration), fill in Pool 1 and leave Pools 2 and 3 empty:</p>
+      <pre><code>URL       stratum+tcp://&lt;node-ip&gt;:3433
+Worker    &lt;payout_address&gt;.s9a
+Password  x</code></pre>
+      <p><code>&lt;node-ip&gt;</code> is the LAN address of the machine running <code>marsxd</code> and the bridge, for example <code>192.168.1.20</code>. <code>&lt;payout_address&gt;</code> is your <code>marsx1...</code> address. In solo mode the worker name is only a label shown in the bridge log; coins always go to <code>payout_address</code> from the config, so use a different suffix (<code>.s9a</code>, <code>.s9b</code>, ...) for each miner. If you set <code>miner_password</code>, enter that string in the Password field instead of <code>x</code>.</p>
+      <p>The miner is working when the bridge log shows <code>AUTHORIZE</code> and <code>JOB</code> lines for your worker, followed by <code>SHARE accepted</code> lines. A share that solves a block is logged with <code>block=yes</code> and the node's <code>submitblock</code> answer (<code>submit=ok</code> when accepted).</p>
+    </section>
+
+    <section class="doc-section" id="firewall">
+      <h2>Self-Hosted Firewall Rules for TCP Port 3433</h2>
+      <div class="doc-callout doc-warn">
+        <strong>Never expose port 3433 to the open internet.</strong> The bridge is an unauthenticated network service (unless you set <code>miner_password</code>), and anyone who can reach it can connect and use your node's work. Only open it to your miner.
+      </div>
+      <ul class="doc-list">
+        <li>Do <strong>not</strong> port-forward 3433 on your router, and do not allow it from &ldquo;anywhere&rdquo;.</li>
+        <li>Allow it only from your LAN subnet or from the miner's single IP.</li>
+      </ul>
+      <p>Ubuntu/Debian with <code>ufw</code> (replace the subnet or IP with your own):</p>
+      <pre><code>sudo ufw allow from 192.168.1.0/24 to any port 3433 proto tcp
+# or, for one miner only:
+sudo ufw allow from 192.168.1.50 to any port 3433 proto tcp
+sudo ufw status</code></pre>
+      <p>Plain <code>iptables</code>:</p>
+      <pre><code>sudo iptables -A INPUT -p tcp -s 192.168.1.0/24 --dport 3433 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 3433 -j DROP</code></pre>
+      <p>Cloud server: also restrict the provider's security group or firewall for TCP 3433 to your miner's public IP only.</p>
+      <p>Test reachability from the miner's side of the network, for example from another LAN machine:</p>
+      <pre><code>nc -vz 192.168.1.20 3433</code></pre>
+    </section>
+
+    <section class="doc-section" id="ports">
+      <h2>Mainnet Ports Reference</h2>
+      <table class="ports">
+        <thead><tr><th>Port</th><th>Use</th><th>Exposure</th></tr></thead>
+        <tbody>
+          <tr><td><code>37421</code></td><td>P2P (node to node)</td><td>Open to peers</td></tr>
+          <tr><td><code>37420</code></td><td>RPC</td><td>Keep on localhost</td></tr>
+          <tr><td><code>3433</code></td><td>Stratum bridge</td><td>Your miners only</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="doc-footer"><a href="index.html">&larr; Back to homepage</a> &nbsp;·&nbsp; <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a> &nbsp;·&nbsp; <a href="marsx-whitepaper.pdf" target="_blank" rel="noopener">Whitepaper</a></p>
+  </main>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d90e4e46972c481981b23228420052d1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
