@@ -44,7 +44,7 @@
     <p class="doc-lead">Run your own MarsX node on Linux, then point a SHA-256 ASIC miner at it through the bundled Stratum bridge. This is solo mining: there is no pool, and every block you find pays the address you choose.</p>
 
     <div class="cta doc-cta">
-      <a class="btn btn-primary btn-ubuntu" href="downloads/marsx-linux-x86_64.tar.gz" download="marsx-linux-x86_64.tar.gz">Download Node (Linux)</a>
+      <a class="btn btn-primary btn-ubuntu" href="https://github.com/eduardoah5/marsx-globe-page/releases/latest/download/marsx-linux-x86_64.tar.gz" download="marsx-linux-x86_64.tar.gz">Download Node (Linux)</a>
       <a class="btn btn-ghost" href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>
       <a class="btn btn-ghost" href="marsx-whitepaper.pdf" target="_blank" rel="noopener">Whitepaper</a>
     </div>
@@ -66,8 +66,8 @@
     <section class="doc-section" id="download">
       <h2>Download, Extract &amp; Verify SHA-256</h2>
       <p>The archive contains the daemon (<code>marsxd</code>), the RPC client (<code>marsx-cli</code>), <code>marsx-stratum.py</code>, and a <code>README.txt</code>. The binaries are built for Linux x86_64 and need glibc 2.35 or newer (Ubuntu 22.04, Debian 12, and later).</p>
-      <p>The checksum file is published next to the archive, not inside it. Download both into the same directory, then verify:</p>
-      <pre><code>wget https://marsx2051.com/downloads/marsx-linux-x86_64.tar.gz
+      <p>The checksum file is published on this site, not inside the archive. Download both into the same directory, then verify:</p>
+      <pre><code>wget -O marsx-linux-x86_64.tar.gz https://github.com/eduardoah5/marsx-globe-page/releases/latest/download/marsx-linux-x86_64.tar.gz
 wget https://marsx2051.com/downloads/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt</code></pre>
       <p>Expected output is <code>marsx-linux-x86_64.tar.gz: OK</code>. Then extract:</p>
