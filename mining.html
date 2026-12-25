@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b14">
-  <meta name="description" content="Run a MarsX node and solo-mine with a SHA-256 ASIC using the bundled Stratum bridge.">
+  <meta name="description" content="Run a MarsX node and solo-mine with a SHA-256 ASIC using the bundled start-miner.sh helper and Stratum bridge.">
   <title>Running a Node &amp; Mining / MarsX</title>
   <link rel="stylesheet" href="style.css?v=20261212">
 </head>
@@ -41,7 +41,7 @@
   <main class="doc">
     <a class="doc-back" href="index.html">&larr; Back to homepage</a>
     <h1 class="doc-title">Running a Node &amp; Mining</h1>
-    <p class="doc-lead">Run your own MarsX node on Linux, then point a SHA-256 ASIC miner at it through the bundled Stratum bridge. This is solo mining: there is no pool, and every block you find pays the address you choose.</p>
+    <p class="doc-lead">Run your own MarsX node on Linux, then point a SHA-256 ASIC miner at it through the bundled Stratum bridge. This is solo mining: there is no pool, and every block you find pays the address you choose. After you extract the archive, <code>./start-miner.sh</code> starts the node, waits for sync, and launches the bridge.</p>
 
     <div class="cta doc-cta">
       <a class="btn btn-primary btn-ubuntu" href="https://github.com/eduardoah5/marsx-globe-page/releases/latest/download/marsx-linux-x86_64.tar.gz" download="marsx-linux-x86_64.tar.gz">Download Node (Linux)</a>
@@ -53,6 +53,7 @@
     <nav class="doc-toc" aria-label="On this page">
       <span class="doc-toc-label">ON THIS PAGE</span>
       <a href="#download">Download &amp; Verify</a>
+      <a href="#quickstart">Quick Start</a>
       <a href="#start">Start &amp; Sync</a>
       <a href="#rpc">1 RPC</a>
       <a href="#wallet">2 Wallet</a>
@@ -65,7 +66,7 @@
 
     <section class="doc-section" id="download">
       <h2>Download, Extract &amp; Verify SHA-256</h2>
-      <p>The archive contains the daemon (<code>marsxd</code>), the RPC client (<code>marsx-cli</code>), <code>marsx-stratum.py</code>, and a <code>README.txt</code>. The binaries are built for Linux x86_64 and need glibc 2.35 or newer (Ubuntu 22.04, Debian 12, and later).</p>
+      <p>The archive contains the daemon (<code>marsxd</code>), the RPC client (<code>marsx-cli</code>), <code>marsx-stratum.py</code>, <code>start-miner.sh</code>, and a <code>README.txt</code>. The binaries are built for Linux x86_64 and need glibc 2.35 or newer (Ubuntu 22.04, Debian 12, and later).</p>
       <p>The checksum file is published on this site, not inside the archive. Download both into the same directory, then verify:</p>
       <pre><code>wget -O marsx-linux-x86_64.tar.gz https://github.com/eduardoah5/marsx-globe-page/releases/latest/download/marsx-linux-x86_64.tar.gz
 wget https://marsx2051.com/downloads/SHA256SUMS.txt
@@ -75,8 +76,32 @@ sha256sum -c SHA256SUMS.txt</code></pre>
 cd marsx-linux-x86_64</code></pre>
     </section>
 
+    <section class="doc-section" id="quickstart">
+      <h2>Quick Start: <code>./start-miner.sh</code></h2>
+      <p>From the extracted <code>marsx-linux-x86_64</code> directory, one command starts the node, waits until it is synced, prepares a payout address, and launches the Stratum bridge:</p>
+      <pre><code>./start-miner.sh</code></pre>
+      <p>If you already have a payout address, pass it in:</p>
+      <pre><code>./start-miner.sh marsx1yourpayoutaddress...</code></pre>
+      <div class="doc-callout">
+        <strong>You will need</strong>
+        <ul>
+          <li>Python 3.8 or newer (standard library only, nothing to <code>pip install</code>). Check with <code>python3 --version</code>.</li>
+          <li>A SHA-256 ASIC (Bitaxe, Antminer, or similar) on the same LAN as this machine.</li>
+        </ul>
+      </div>
+      <p>If the extracted directory does not contain <code>start-miner.sh</code>, you have an older archive: use the manual steps below, or download again after the Linux node release is updated.</p>
+      <p>The helper adds random localhost RPC credentials to <code>~/.marsx/marsx.conf</code> only when they are missing, and reuses any <code>rpcuser</code>/<code>rpcpassword</code> you already set. It starts <code>./marsxd -daemon</code> if needed, prints sync height and peer count until <code>initialblockdownload</code> is <code>false</code>, then writes <code>marsx-stratum.json</code> and runs the bridge in the foreground.</p>
+      <p>If you did not pass an address, it loads or creates a local wallet named <code>miner</code> and prints a fresh <code>marsx1...</code> payout address. Back up that wallet before mining. The summary at the end includes a copy-pasteable line like:</p>
+      <pre><code>URL       stratum+tcp://&lt;your-lan-ip&gt;:3433
+Worker    &lt;payout_address&gt;.s9a
+Password  x</code></pre>
+      <p>Enter those values in the ASIC web UI (Pool 1). Press Ctrl+C to stop the bridge. <code>marsxd</code> keeps running; stop it later with <code>./marsx-cli stop</code>. Keep TCP port <code>3433</code> on your LAN only (see Firewall below).</p>
+      <p>Manual setup remains available below if you want to edit configs yourself.</p>
+    </section>
+
     <section class="doc-section" id="start">
       <h2>Start &amp; Sync the Node</h2>
+      <p>You can skip this section when using <code>./start-miner.sh</code>. To run only the node:</p>
       <pre><code>./marsxd -daemon</code></pre>
       <p>The default data directory is <code>~/.marsx</code> (config file: <code>~/.marsx/marsx.conf</code>). The node creates it on first start. Run the client as the same user that started the daemon so it can use the authentication cookie in the data directory.</p>
       <pre><code>./marsx-cli getblockchaininfo
@@ -85,8 +110,8 @@ cd marsx-linux-x86_64</code></pre>
       <pre><code>./marsx-cli stop</code></pre>
     </section>
 
-    <h2 class="doc-divider">Solo Mining with an ASIC (Stratum Bridge)</h2>
-    <p>The bridge sits between your miner and your own node. It asks the node for work (<code>getblocktemplate</code>), hands it to the miner over Stratum v1, and sends any solved block back (<code>submitblock</code>).</p>
+    <h2 class="doc-divider">Solo Mining with an ASIC (manual Stratum setup)</h2>
+    <p>The bridge sits between your miner and your own node. It asks the node for work (<code>getblocktemplate</code>), hands it to the miner over Stratum v1, and sends any solved block back (<code>submitblock</code>). The steps below are the same work <code>./start-miner.sh</code> does automatically.</p>
     <div class="doc-callout">
       <strong>You will need</strong>
       <ul>
