@@ -434,7 +434,6 @@
     $("wallet-error").textContent = msg;
     $("wallet-sheet").hidden = true;
     $("btn-generate").disabled = true;
-    $("btn-print").disabled = true;
   }
 
   function renderWallet(wallet) {
@@ -447,7 +446,6 @@
     drawQr($("qr-address"), wallet.address.toUpperCase());
     drawQr($("qr-wif"), wallet.wif);
     $("btn-generate").disabled = false;
-    $("btn-print").disabled = false;
   }
 
   function generate() {
@@ -498,9 +496,6 @@
     }
 
     $("btn-generate").addEventListener("click", generate);
-    $("btn-print").addEventListener("click", function () {
-      window.print();
-    });
     $("btn-verify").addEventListener("click", verifyWif);
     $("verify-wif").addEventListener("keydown", function (ev) {
       if (ev.key === "Enter") verifyWif();
