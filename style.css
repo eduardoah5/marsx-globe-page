@@ -1030,11 +1030,20 @@ h1.ascii-title pre {
 
 .wallet-desc { font-size: 0.78rem; color: var(--cyan-soft); }
 
-.wallet-print-note {
+.wallet-secret-note {
   margin-top: 14px;
   font-family: var(--font-sans);
   font-size: 0.82rem;
   color: var(--orange);
+}
+
+.wallet-save {
+  margin-top: 16px;
+}
+
+.wallet-save-caution {
+  margin: 8px 0 0 !important;
+  color: var(--orange) !important;
 }
 
 .wallet-cut {
@@ -1152,7 +1161,7 @@ h1.ascii-title pre {
   .wallet-desc,
   .wallet-kicker,
   .wallet-label,
-  .wallet-print-note {
+  .wallet-secret-note {
     color: #111 !important;
   }
 
@@ -1168,7 +1177,7 @@ h1.ascii-title pre {
 
   .wallet-desc { font-size: 0.68rem; }
 
-  .wallet-print-note {
+  .wallet-secret-note {
     margin-top: 6px;
     font-size: 0.72rem;
   }

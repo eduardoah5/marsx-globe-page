@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b14">
-  <meta name="description" content="Generate a MarsX paper wallet entirely in your browser. Native SegWit marsx1q address, WIF, and printable QR codes. No network calls.">
+  <meta name="description" content="Generate a MarsX paper wallet entirely in your browser. Native SegWit marsx1q address, WIF, and QR codes. No network calls.">
   <title>Paper Wallet / MarsX</title>
-  <link rel="stylesheet" href="style.css?v=20261227b">
+  <link rel="stylesheet" href="style.css?v=20261227c">
 </head>
 <body class="doc-page wallet-page">
   <div class="page-frame" aria-hidden="true">
@@ -42,14 +42,18 @@
   <main class="doc wallet-doc">
     <a class="doc-back no-print" href="index.html">&larr; Back to homepage</a>
     <h1 class="doc-title">Paper Wallet</h1>
-    <p class="doc-lead no-print">Generate a MarsX key pair in this browser and print it. The address is native SegWit P2WPKH (<code>marsx1q…</code>). Nothing is sent over the network: crypto and QR libraries are served from this site, and keys come from <code>crypto.getRandomValues</code>.</p>
+    <p class="doc-lead no-print">Generate a MarsX key pair in this browser and save it. The address is native SegWit P2WPKH (<code>marsx1q…</code>). Nothing is sent over the network: crypto and QR libraries are served from this site, and keys come from <code>crypto.getRandomValues</code>.</p>
 
     <p id="selftest-status" class="wallet-status no-print" role="status">Running self-test…</p>
     <p id="wallet-error" class="wallet-error" hidden></p>
 
     <div class="cta wallet-actions no-print">
       <button type="button" class="btn btn-primary" id="btn-generate" disabled>Generate new</button>
-      <button type="button" class="btn btn-ghost" id="btn-print" disabled>Print</button>
+    </div>
+
+    <div class="doc-callout wallet-save no-print" id="save-help">
+      <strong>Save it:</strong> take a screenshot or photo, or save the page, and keep it somewhere safe.
+      <p class="wallet-save-caution">Screenshots and photos often sync to cloud photo backups (iCloud, Google Photos). Store the private half somewhere offline and safe.</p>
     </div>
 
     <section class="wallet-sheet" id="wallet-sheet" hidden>
@@ -62,7 +66,7 @@
       </article>
 
       <div class="wallet-cut" aria-hidden="true">
-        <span>cut here</span>
+        <span>divider</span>
       </div>
 
       <article class="wallet-half wallet-private">
@@ -73,7 +77,7 @@
         <p class="wallet-value" id="priv-wif"></p>
         <p class="wallet-label">Import descriptor</p>
         <p class="wallet-value wallet-desc" id="priv-descriptor"></p>
-        <p class="wallet-print-note">Anyone with this private key can spend the coins. Never share this half.</p>
+        <p class="wallet-secret-note">Anyone with this private key can spend the coins. Never share this half.</p>
       </article>
     </section>
 
@@ -85,9 +89,9 @@
       </div>
       <ul class="doc-list">
         <li>Generate offline. Download this site, disconnect the computer from the network, then open <code>paper-wallet.html</code>. This page does not call any server to create keys.</li>
-        <li>Print without saving. Do not screenshot, photograph, email, or upload the private half. Prefer a printer that is not cloud-connected.</li>
-        <li>Store the printed private half somewhere physically safe. The public half can be shared so others can pay you.</li>
-        <li>Browser extensions, malware, and a compromised printer can still steal keys. For large amounts, use an air-gapped machine.</li>
+        <li>Save it: take a screenshot or photo, or save the page, and keep it somewhere safe. Do not email or upload the private half.</li>
+        <li>Screenshots and photos often sync to cloud photo backups (iCloud, Google Photos). Store the private half somewhere offline and safe. The public half can be shared so others can pay you.</li>
+        <li>Browser extensions and malware can still steal keys. For large amounts, use an air-gapped machine.</li>
       </ul>
     </section>
 
@@ -117,6 +121,6 @@
 
   <script src="vendor/marsx-noble.iife.js"></script>
   <script src="vendor/qrcode-generator-2.0.4/qrcode.js"></script>
-  <script src="paper-wallet.js?v=20261227"></script>
+  <script src="paper-wallet.js?v=20261227b"></script>
 </body>
 </html>
