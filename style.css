@@ -1095,52 +1095,82 @@ h1.ascii-title pre {
 }
 
 @media print {
-  @page { margin: 12mm; }
+  /* Letter is the tighter page: 11in minus margins. Keep both halves on one sheet. */
+  @page { margin: 8mm; }
 
   html, body, body.wallet-page {
     background: #fff !important;
     color: #111 !important;
     background-image: none !important;
+    min-height: 0 !important;
   }
 
   .page-frame,
   .topbar,
   .no-print,
   .wallet-actions,
-  .nav {
+  .nav,
+  .doc-title {
     display: none !important;
   }
 
   .wallet-doc {
     max-width: none;
     padding: 0;
+    margin: 0;
   }
 
-  .doc-title {
-    color: #111;
-    font-size: 1.4rem;
-    margin-bottom: 12px;
+  .wallet-sheet {
+    margin-top: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
-
-  .wallet-sheet { margin-top: 0; }
 
   .wallet-half {
     background: #fff;
     border: 1px solid #222;
     box-shadow: none;
+    padding: 8px 10px 10px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
+  .wallet-kicker {
+    margin-bottom: 2px;
+    font-size: 0.58rem;
+  }
+
   .wallet-half h2,
   .wallet-public h2,
-  .wallet-private h2,
+  .wallet-private h2 {
+    color: #111 !important;
+    font-size: 1rem;
+    margin: 0 0 6px;
+  }
+
   .wallet-value,
   .wallet-desc,
   .wallet-kicker,
   .wallet-label,
   .wallet-print-note {
     color: #111 !important;
+  }
+
+  .wallet-label {
+    margin: 4px 0 2px;
+    font-size: 0.58rem;
+  }
+
+  .wallet-value {
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  .wallet-desc { font-size: 0.68rem; }
+
+  .wallet-print-note {
+    margin-top: 6px;
+    font-size: 0.72rem;
   }
 
   #selftest-status,
@@ -1150,7 +1180,7 @@ h1.ascii-title pre {
 
   .wallet-cut {
     border-top-color: #333;
-    margin: 14px 0;
+    margin: 6px 0;
   }
 
   .wallet-cut span {
@@ -1159,6 +1189,7 @@ h1.ascii-title pre {
   }
 
   .wallet-qr {
-    width: 210px;
+    width: 132px;
+    margin: 0 auto 6px;
   }
 }
