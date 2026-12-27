@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Generate a MarsX paper wallet entirely in your browser. Native SegWit marsx1q address, WIF, and printable QR codes. No network calls.">
+  <title>Paper Wallet / MarsX</title>
+  <link rel="stylesheet" href="style.css?v=20261227b">
+</head>
+<body class="doc-page wallet-page">
+  <div class="page-frame" aria-hidden="true">
+    <span class="bracket tl"></span>
+    <span class="bracket tr"></span>
+    <span class="bracket bl"></span>
+    <span class="bracket br"></span>
+    <span class="ruler top"></span>
+    <span class="ruler right"></span>
+    <span class="ruler bottom"></span>
+    <span class="ruler left"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="MarsX home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <polygon points="16,1.8 28.4,8.9 28.4,23.1 16,30.2 3.6,23.1 3.6,8.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.2 10.2 L21.8 21.8 M21.8 10.2 L10.2 21.8" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">MarsX</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-domain">marsx2051.com</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="mining.html">MINING</a>
+      <a href="paper-wallet.html" class="active" aria-current="page">WALLET</a>
+      <a href="#">EXPLORER</a>
+      <a href="https://x.com/GrokBotMarsX" target="_blank" rel="noopener">COMMUNITY</a>
+    </nav>
+  </header>
+
+  <main class="doc wallet-doc">
+    <a class="doc-back no-print" href="index.html">&larr; Back to homepage</a>
+    <h1 class="doc-title">Paper Wallet</h1>
+    <p class="doc-lead no-print">Generate a MarsX key pair in this browser and print it. The address is native SegWit P2WPKH (<code>marsx1q…</code>). Nothing is sent over the network: crypto and QR libraries are served from this site, and keys come from <code>crypto.getRandomValues</code>.</p>
+
+    <p id="selftest-status" class="wallet-status no-print" role="status">Running self-test…</p>
+    <p id="wallet-error" class="wallet-error" hidden></p>
+
+    <div class="cta wallet-actions no-print">
+      <button type="button" class="btn btn-primary" id="btn-generate" disabled>Generate new</button>
+      <button type="button" class="btn btn-ghost" id="btn-print" disabled>Print</button>
+    </div>
+
+    <section class="wallet-sheet" id="wallet-sheet" hidden>
+      <article class="wallet-half wallet-public">
+        <p class="wallet-kicker">Public</p>
+        <h2>Share this to receive</h2>
+        <canvas id="qr-address" class="wallet-qr" width="240" height="240" aria-label="QR code of the MarsX address"></canvas>
+        <p class="wallet-label">MarsX address</p>
+        <p class="wallet-value" id="pub-address"></p>
+      </article>
+
+      <div class="wallet-cut" aria-hidden="true">
+        <span>cut here</span>
+      </div>
+
+      <article class="wallet-half wallet-private">
+        <p class="wallet-kicker">Private</p>
+        <h2>Secret, never share</h2>
+        <canvas id="qr-wif" class="wallet-qr" width="240" height="240" aria-label="QR code of the WIF private key"></canvas>
+        <p class="wallet-label">WIF private key</p>
+        <p class="wallet-value" id="priv-wif"></p>
+        <p class="wallet-label">Import descriptor</p>
+        <p class="wallet-value wallet-desc" id="priv-descriptor"></p>
+        <p class="wallet-print-note">Anyone with this private key can spend the coins. Never share this half.</p>
+      </article>
+    </section>
+
+    <section class="doc-section no-print" id="safety">
+      <h2>Safety</h2>
+      <div class="doc-callout doc-warn">
+        <strong>Anyone with the private key can spend the coins.</strong>
+        Treat the WIF, its QR code, and the import descriptor as cash.
+      </div>
+      <ul class="doc-list">
+        <li>Generate offline. Download this site, disconnect the computer from the network, then open <code>paper-wallet.html</code>. This page does not call any server to create keys.</li>
+        <li>Print without saving. Do not screenshot, photograph, email, or upload the private half. Prefer a printer that is not cloud-connected.</li>
+        <li>Store the printed private half somewhere physically safe. The public half can be shared so others can pay you.</li>
+        <li>Browser extensions, malware, and a compromised printer can still steal keys. For large amounts, use an air-gapped machine.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section no-print" id="sweep">
+      <h2>Sweep later</h2>
+      <p>To spend coins sent to this paper wallet, import the descriptor into a MarsX node, then send. Use a wallet that holds private keys (the default):</p>
+      <pre><code>./marsx-cli createwallet sweep
+./marsx-cli -rpcwallet=sweep importdescriptors "[{\"desc\":\"wpkh(&lt;WIF&gt;)#checksum\",\"timestamp\":\"now\",\"label\":\"paper\"}]"
+./marsx-cli -rpcwallet=sweep getbalances
+./marsx-cli -rpcwallet=sweep sendtoaddress &lt;destination-marsx1q-address&gt; &lt;amount&gt;</code></pre>
+      <p>Paste the checksummed <code>wpkh(&lt;WIF&gt;)#…</code> descriptor from the private half. After the import, wait for the node to rescan if needed, confirm the balance, and send the funds to a new address you control. Then destroy the paper wallet.</p>
+    </section>
+
+    <section class="doc-section no-print" id="verify">
+      <h2>Verify an existing WIF</h2>
+      <p>Paste a MarsX mainnet compressed WIF to derive its <code>marsx1q</code> address. This also stays in the browser.</p>
+      <div class="verify-row">
+        <label class="sr-only" for="verify-wif">WIF private key</label>
+        <input id="verify-wif" class="verify-input" type="text" spellcheck="false" autocomplete="off" placeholder="Paste WIF">
+        <button type="button" class="btn btn-ghost" id="btn-verify">Show address</button>
+      </div>
+      <p id="verify-result" class="verify-result" role="status"></p>
+    </section>
+
+    <p class="doc-footer no-print"><a href="index.html">&larr; Back to homepage</a> &nbsp;·&nbsp; <a href="mining.html">Mining guide</a> &nbsp;·&nbsp; <a href="vendor/README.md">Vendored libraries</a></p>
+  </main>
+
+  <script src="vendor/marsx-noble.iife.js"></script>
+  <script src="vendor/qrcode-generator-2.0.4/qrcode.js"></script>
+  <script src="paper-wallet.js?v=20261227"></script>
+</body>
+</html>
