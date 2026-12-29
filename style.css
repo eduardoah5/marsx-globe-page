@@ -867,6 +867,15 @@ h1.ascii-title pre {
 
 .doc p { margin: 10px 0; }
 
+.doc-section a {
+  color: var(--cyan);
+  border-bottom: 1px solid rgba(58, 212, 216, 0.35);
+}
+.doc-section a:hover {
+  color: var(--cyan-soft);
+  border-bottom-color: rgba(58, 212, 216, 0.7);
+}
+
 .doc code {
   font-family: var(--font-mono);
   font-size: 0.84em;
