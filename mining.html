@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#070b14">
   <meta name="description" content="Run a MarsX node and solo-mine with a SHA-256 ASIC using the bundled start-miner.sh helper and Stratum bridge.">
   <title>Running a Node &amp; Mining / MarsX</title>
-  <link rel="stylesheet" href="style.css?v=20261227c">
+  <link rel="stylesheet" href="style.css?v=20261229a">
 </head>
 <body class="doc-page">
   <div class="page-frame" aria-hidden="true">
@@ -61,6 +61,7 @@
       <a href="#config">3 Config</a>
       <a href="#bridge">4 Bridge</a>
       <a href="#miner">5 Miner</a>
+      <a href="#rent-hashpower">Rent Hashpower</a>
       <a href="#firewall">Firewall</a>
       <a href="#ports">Ports</a>
     </nav>
@@ -96,7 +97,7 @@ cd marsx-linux-x86_64</code></pre>
       <pre><code>URL       stratum+tcp://&lt;your-lan-ip&gt;:3433
 Worker    &lt;payout_address&gt;.s9a
 Password  x</code></pre>
-      <p>Enter those values in the ASIC web UI (Pool 1). Press Ctrl+C to stop the bridge. <code>marsxd</code> keeps running; stop it later with <code>./marsx-cli stop</code>. Keep TCP port <code>3433</code> on your LAN only (see Firewall below).</p>
+      <p>Enter those values in the ASIC web UI (Pool 1). Press Ctrl+C to stop the bridge. <code>marsxd</code> keeps running; stop it later with <code>./marsx-cli stop</code>. Keep TCP port <code>3433</code> on your LAN only (see Firewall below). The only exception is a temporary hashpower rental, described in <a href="#rent-hashpower">No ASIC? Rent Hashpower</a>.</p>
       <p>Manual setup remains available below if you want to edit configs yourself.</p>
     </section>
 
@@ -196,6 +197,19 @@ Password  x</code></pre>
       <p>The miner is working when the bridge log shows <code>AUTHORIZE</code> and <code>JOB</code> lines for your worker, followed by <code>SHARE accepted</code> lines. A share that solves a block is logged with <code>block=yes</code> and the node's <code>submitblock</code> answer (<code>submit=ok</code> when accepted).</p>
     </section>
 
+    <section class="doc-section" id="rent-hashpower">
+      <h2>No ASIC? Rent Hashpower</h2>
+      <p>If you do not own a SHA-256 miner, you can rent SHA-256 hashpower by the hour or day on a marketplace such as <a href="https://www.miningrigrentals.com/" target="_blank" rel="noopener">Mining Rig Rentals</a> or <a href="https://www.nicehash.com/" target="_blank" rel="noopener">NiceHash</a>. Point the rental at <strong>your own</strong> node's bundled Stratum bridge (started by <code>./start-miner.sh</code>). This is still solo mining: block rewards go to your own wallet, and only when a block is found.</p>
+      <p>Ballpark cost (late December 2026): roughly $0.50 a day per 14 TH/s of rented SHA-256 hashpower on Mining Rig Rentals (about $31 per PH/s per day). Rates change daily, so check the marketplace for current prices.</p>
+      <pre><code>URL       stratum+tcp://&lt;your-public-ip&gt;:3433
+Worker    &lt;your marsx1 payout address&gt;.rent
+Password  x</code></pre>
+      <ul class="doc-list">
+        <li>Because the rental comes from the internet, temporarily forward and open TCP <code>3433</code> to your machine, and set the bridge's <code>stratum_bind</code> accordingly so it can accept that connection. Restrict the firewall to the marketplace's published IPs where possible, and close the port when the rental ends. Never expose RPC port <code>37420</code>.</li>
+        <li>Do <strong>not</strong> point rentals at any <code>marsx2051.com</code> or project-operated server. There is no public pool.</li>
+      </ul>
+    </section>
+
     <section class="doc-section" id="firewall">
       <h2>Self-Hosted Firewall Rules for TCP Port 3433</h2>
       <div class="doc-callout doc-warn">
@@ -205,6 +219,7 @@ Password  x</code></pre>
         <li>Do <strong>not</strong> port-forward 3433 on your router, and do not allow it from &ldquo;anywhere&rdquo;.</li>
         <li>Allow it only from your LAN subnet or from the miner's single IP.</li>
       </ul>
+      <p>The only exception is a temporary hashpower rental. Follow <a href="#rent-hashpower">No ASIC? Rent Hashpower</a>: restrict TCP <code>3433</code> to the marketplace's published IPs where possible, and close the port when the rental ends. The default remains LAN-only.</p>
       <p>Ubuntu/Debian with <code>ufw</code> (replace the subnet or IP with your own):</p>
       <pre><code>sudo ufw allow from 192.168.1.0/24 to any port 3433 proto tcp
 # or, for one miner only:
